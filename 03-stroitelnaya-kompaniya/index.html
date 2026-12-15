@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КаркасДом — каркасно-панельные дома, бани, микродома</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#">КаркасДом</a>
+      <nav class="nav__links">
+        <a href="#catalog">Каталог</a>
+        <a href="#how">Как работаем</a>
+        <a href="#quiz">Рассчитать</a>
+        <a href="#objects">Объекты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn--sm" href="#quiz">Рассчитать дом</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__tag">Каркасно-панельное строительство</p>
+        <h1 class="hero__title">Дом, баня или микродом<br>под ваши параметры</h1>
+        <p class="hero__sub">Строим по всей России. Выберите площадь и отделку за минуту — пришлём готовое предложение с ценой.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lg btn--primary" href="#quiz">Рассчитать свой дом</a>
+          <a class="btn btn--lg btn--ghost" href="#catalog">Смотреть каталог</a>
+        </div>
+        <ul class="hero__chips">
+          <li>✓ Производство своё</li>
+          <li>✓ Сдача под ключ</li>
+          <li>✓ Гарантия 5 лет</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__img-wrap">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80" alt="Каркасный дом" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="adv" id="adv">
+    <div class="container">
+      <h2 class="section-title">Почему каркасно-панельная технология</h2>
+      <div class="adv__grid">
+        <div class="adv__card">
+          <span class="adv__icon">⚡</span>
+          <h3>Быстрый монтаж</h3>
+          <p>Коробка дома возводится за 2–4 недели. Технология заводской точности — без «мокрых» процессов.</p>
+        </div>
+        <div class="adv__card">
+          <span class="adv__icon">🌡️</span>
+          <h3>Тепло зимой</h3>
+          <p>Многослойная панель с утеплителем толщиной до 200 мм. Дом держит тепло при −40 °C.</p>
+        </div>
+        <div class="adv__card">
+          <span class="adv__icon">💰</span>
+          <h3>Доступная цена</h3>
+          <p>Себестоимость ниже кирпича и бруса на 30–40%. Экономия за счёт собственного производства.</p>
+        </div>
+        <div class="adv__card">
+          <span class="adv__icon">🔧</span>
+          <h3>Всё под ключ</h3>
+          <p>Фундамент, коробка, кровля, инженерные сети, чистовая отделка — один договор.</p>
+        </div>
+        <div class="adv__card">
+          <span class="adv__icon">📐</span>
+          <h3>Любой проект</h3>
+          <p>Типовые и индивидуальные проекты. Привезите свои чертежи — адаптируем под панельную технологию.</p>
+        </div>
+        <div class="adv__card">
+          <span class="adv__icon">📋</span>
+          <h3>Прозрачный договор</h3>
+          <p>Фиксированная смета без «на месте разберёмся». Поэтапная оплата, акты после каждого этапа.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <h2 class="section-title">Каталог</h2>
+      <div class="catalog__tabs">
+        <button class="tab tab--active" data-tab="houses">Дома ~100 м²</button>
+        <button class="tab" data-tab="baths">Бани</button>
+        <button class="tab" data-tab="micro">Микродома до 20 м²</button>
+      </div>
+
+      <!-- HOUSES -->
+      <div class="catalog__panel" id="tab-houses">
+        <div class="cards">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=75" alt="Дом 90 м²" />
+            <div class="card__body">
+              <h3>«Уют» — 90 м²</h3>
+              <p>3 комнаты · 1 этаж · терраса</p>
+              <span class="card__price">от 2 850 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=75" alt="Дом 105 м²" />
+            <div class="card__body">
+              <h3>«Простор» — 105 м²</h3>
+              <p>4 комнаты · 2 этажа · гараж</p>
+              <span class="card__price">от 3 400 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=75" alt="Дом 120 м²" />
+            <div class="card__body">
+              <h3>«Панорама» — 120 м²</h3>
+              <p>4 комнаты · 2 этажа · панорамные окна</p>
+              <span class="card__price">от 4 100 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BATHS -->
+      <div class="catalog__panel catalog__panel--hidden" id="tab-baths">
+        <div class="cards">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=75" alt="Баня 24 м²" />
+            <div class="card__body">
+              <h3>«Классик» — 24 м²</h3>
+              <p>Парная · предбанник · моечная</p>
+              <span class="card__price">от 480 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&q=75" alt="Баня 36 м²" />
+            <div class="card__body">
+              <h3>«Люкс» — 36 м²</h3>
+              <p>Парная · комната отдыха · душ · терраса</p>
+              <span class="card__price">от 740 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=500&q=75" alt="Баня 50 м²" />
+            <div class="card__body">
+              <h3>«Усадьба» — 50 м²</h3>
+              <p>Парная · бассейн · зона барбекю</p>
+              <span class="card__price">от 1 150 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MICRO -->
+      <div class="catalog__panel catalog__panel--hidden" id="tab-micro">
+        <div class="cards">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=500&q=75" alt="Микродом 12 м²" />
+            <div class="card__body">
+              <h3>«Капсула» — 12 м²</h3>
+              <p>Студия · мини-кухня · санузел</p>
+              <span class="card__price">от 320 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1464146072230-91cabc968266?w=500&q=75" alt="Микродом 18 м²" />
+            <div class="card__body">
+              <h3>«Модуль» — 18 м²</h3>
+              <p>Спальня · кухня-гостиная · санузел</p>
+              <span class="card__price">от 490 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1486304873000-235643847519?w=500&q=75" alt="Микродом 20 м²" />
+            <div class="card__body">
+              <h3>«Дача» — 20 м²</h3>
+              <p>2 комнаты · санузел · веранда</p>
+              <span class="card__price">от 580 000 ₽</span>
+              <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="how" id="how">
+    <div class="container">
+      <h2 class="section-title">Как мы работаем</h2>
+      <div class="how__steps">
+        <div class="how__step">
+          <span class="how__num">01</span>
+          <h3>Заявка и консультация</h3>
+          <p>Оставляете заявку, менеджер связывается в течение 1 часа, уточняет задачу и бюджет.</p>
+        </div>
+        <div class="how__step">
+          <span class="how__num">02</span>
+          <h3>Проект и смета</h3>
+          <p>Выбираете типовой проект или привозите свой. Получаете фиксированную смету без скрытых доплат.</p>
+        </div>
+        <div class="how__step">
+          <span class="how__num">03</span>
+          <h3>Договор и предоплата</h3>
+          <p>Подписываем договор с поэтапной оплатой, сдачей и графиком. Вы платите только за закрытый этап.</p>
+        </div>
+        <div class="how__step">
+          <span class="how__num">04</span>
+          <h3>Производство и монтаж</h3>
+          <p>Изготавливаем панели на своём заводе, доставляем на участок и собираем коробку за 2–4 недели.</p>
+        </div>
+        <div class="how__step">
+          <span class="how__num">05</span>
+          <h3>Инженерия и отделка</h3>
+          <p>Монтируем электрику, отопление, водоснабжение и делаем чистовую отделку под ключ.</p>
+        </div>
+        <div class="how__step">
+          <span class="how__num">06</span>
+          <h3>Сдача и гарантия</h3>
+          <p>Принимаете дом по акту. Гарантия на конструктив — 5 лет, на отделку — 2 года.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz" id="quiz">
+    <div class="container">
+      <h2 class="section-title section-title--light">Рассчитайте свой дом за минуту</h2>
+      <p class="section-sub section-sub--light">Ответьте на 4 вопроса — пришлём предложение с ценой в течение 1 часа</p>
+      <div class="quiz__wrap">
+        <div class="quiz__progress">
+          <div class="quiz__bar" id="quizBar" style="width:25%"></div>
+        </div>
+        <div class="quiz__step" id="step1">
+          <h3 class="quiz__q">Что хотите построить?</h3>
+          <div class="quiz__options">
+            <label class="quiz__opt"><input type="radio" name="type" value="house"><span>🏠 Дом</span></label>
+            <label class="quiz__opt"><input type="radio" name="type" value="bath"><span>🛁 Баня</span></label>
+            <label class="quiz__opt"><input type="radio" name="type" value="micro"><span>📦 Микродом</span></label>
+          </div>
+          <button class="btn btn--lg btn--primary quiz__next" onclick="quizNext(1)">Далее →</button>
+        </div>
+        <div class="quiz__step quiz__step--hidden" id="step2">
+          <h3 class="quiz__q">Желаемая площадь?</h3>
+          <div class="quiz__options">
+            <label class="quiz__opt"><input type="radio" name="area" value="до 30 м²"><span>до 30 м²</span></label>
+            <label class="quiz__opt"><input type="radio" name="area" value="30–70 м²"><span>30–70 м²</span></label>
+            <label class="quiz__opt"><input type="radio" name="area" value="70–100 м²"><span>70–100 м²</span></label>
+            <label class="quiz__opt"><input type="radio" name="area" value="более 100 м²"><span>более 100 м²</span></label>
+          </div>
+          <button class="btn btn--lg btn--primary quiz__next" onclick="quizNext(2)">Далее →</button>
+        </div>
+        <div class="quiz__step quiz__step--hidden" id="step3">
+          <h3 class="quiz__q">Вариант отделки?</h3>
+          <div class="quiz__options">
+            <label class="quiz__opt"><input type="radio" name="finish" value="черновая"><span>🔨 Черновая</span></label>
+            <label class="quiz__opt"><input type="radio" name="finish" value="предчистовая"><span>🪵 Предчистовая</span></label>
+            <label class="quiz__opt"><input type="radio" name="finish" value="под ключ"><span>✨ Под ключ</span></label>
+          </div>
+          <button class="btn btn--lg btn--primary quiz__next" onclick="quizNext(3)">Далее →</button>
+        </div>
+        <div class="quiz__step quiz__step--hidden" id="step4">
+          <h3 class="quiz__q">Куда прислать предложение?</h3>
+          <form class="quiz__form" onsubmit="quizSubmit(event)">
+            <input class="quiz__input" type="text" name="name" placeholder="Ваше имя" required />
+            <input class="quiz__input" type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            <label class="quiz__check">
+              <input type="checkbox" required />
+              Соглашаюсь на обработку персональных данных
+            </label>
+            <button class="btn btn--lg btn--primary" type="submit">Получить предложение</button>
+          </form>
+        </div>
+        <div class="quiz__step quiz__step--hidden quiz__done" id="stepDone">
+          <span class="quiz__done-icon">✅</span>
+          <h3>Заявка принята!</h3>
+          <p>Перезвоним в течение 1 часа и пришлём расчёт на ваш номер.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTS -->
+  <section class="objects" id="objects">
+    <div class="container">
+      <h2 class="section-title">Реализованные объекты</h2>
+      <div class="objects__grid">
+        <div class="obj__card">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=75" alt="Дом 95 м²" loading="lazy" />
+          <div class="obj__label">Дом 95 м² · Московская обл.</div>
+        </div>
+        <div class="obj__card">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=75" alt="Дом 110 м²" loading="lazy" />
+          <div class="obj__label">Дом 110 м² · Тверская обл.</div>
+        </div>
+        <div class="obj__card">
+          <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=600&q=75" alt="Микродом 18 м²" loading="lazy" />
+          <div class="obj__label">Микродом 18 м² · Ярославль</div>
+        </div>
+        <div class="obj__card">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=75" alt="Баня 36 м²" loading="lazy" />
+          <div class="obj__label">Баня 36 м² · Владимирская обл.</div>
+        </div>
+      </div>
+      <div class="reviews">
+        <h3 class="reviews__title">Отзывы клиентов</h3>
+        <div class="reviews__grid">
+          <div class="review">
+            <p>«Коробку дома собрали за 18 дней. Смета не изменилась ни на рубль. Уже перезимовали — тепло, никаких сквозняков.»</p>
+            <span>— Алексей К., Подмосковье</span>
+          </div>
+          <div class="review">
+            <p>«Баню сдали вовремя, всё аккуратно. Менеджер отвечал быстро на любые вопросы. Рекомендую.»</p>
+            <span>— Марина В., Тверь</span>
+          </div>
+          <div class="review">
+            <p>«Микродом на участке — идеальное решение под гостевой домик. Монтаж прошёл за неделю, цена соответствует договору.»</p>
+            <span>— Дмитрий Н., Ярославль</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-title">Частые вопросы</h2>
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary>Сколько стоит дом под ключ?</summary>
+          <p>Цена зависит от площади, этажности и варианта отделки. Дома площадью 90–120 м² под ключ — от 2 850 000 ₽. Точную стоимость рассчитайте через квиз выше.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Как долго строится дом?</summary>
+          <p>Коробка монтируется за 2–4 недели. Полный цикл «под ключ» с инженерными сетями и отделкой — 3–5 месяцев в зависимости от сложности.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Нужен ли фундамент до начала работ?</summary>
+          <p>Мы делаем фундамент сами — винтовые сваи или плита по вашему выбору. Это входит в общую смету.</p>
+        </details>
+        <details class="faq__item">
+          <summary>В каких регионах работаете?</summary>
+          <p>Строим по всей России. Доставка панелей входит в стоимость для объектов до 500 км от производства, дальше — по согласованию.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Можно ли привезти свой проект?</summary>
+          <p>Да. Привезите чертежи или эскиз — наши инженеры адаптируют любой проект под каркасно-панельную технологию бесплатно при подписании договора.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Какая гарантия на дом?</summary>
+          <p>Гарантия на несущие конструкции — 5 лет, на кровлю — 3 года, на чистовую отделку — 2 года. Всё фиксируется в договоре.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <a class="footer__logo" href="#">КаркасДом</a>
+        <p>Каркасно-панельные дома, бани и микродома под ключ. Собственное производство.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#adv">Преимущества</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#how">Как работаем</a></li>
+          <li><a href="#quiz">Рассчитать</a></li>
+          <li><a href="#objects">Объекты</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Контакты</h4>
+        <p><a href="tel:+78001234567">8 800 123-45-67</a><br><small>Бесплатно по России</small></p>
+        <p><a href="mailto:info@karkasdom.ru">info@karkasdom.ru</a></p>
+        <p><a href="https://t.me/karkasdom" target="_blank" rel="noopener">Telegram: @karkasdom</a></p>
+      </div>
+      <div class="footer__col">
+        <h4>Рассчитать дом</h4>
+        <p>Оставьте заявку — перезвоним за 1 час и пришлём расчёт.</p>
+        <a class="btn btn--sm btn--primary" href="#quiz">Рассчитать →</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>© 2024 КаркасДом. Все права защищены.</span>
+        <span>Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('tab--active'));
+        document.querySelectorAll('.catalog__panel').forEach(p => p.classList.add('catalog__panel--hidden'));
+        tab.classList.add('tab--active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.remove('catalog__panel--hidden');
+      });
+    });
+
+    function quizNext(step) {
+      const current = document.getElementById('step' + step);
+      const radios = current.querySelectorAll('input[type=radio]');
+      const checked = Array.from(radios).some(r => r.checked);
+      const opts = current.querySelector('.quiz__options');
+      if (!checked) {
+        opts.classList.add('quiz__options--shake');
+        setTimeout(() => opts.classList.remove('quiz__options--shake'), 500);
+        return;
+      }
+      current.classList.add('quiz__step--hidden');
+      const next = document.getElementById('step' + (step + 1));
+      if (next) next.classList.remove('quiz__step--hidden');
+      document.getElementById('quizBar').style.width = (step / 4 * 100) + '%';
+    }
+
+    function quizSubmit(e) {
+      e.preventDefault();
+      document.getElementById('step4').classList.add('quiz__step--hidden');
+      document.getElementById('stepDone').classList.remove('quiz__step--hidden');
+      document.getElementById('quizBar').style.width = '100%';
+    }
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.nav').classList.toggle('nav--scrolled', window.scrollY > 10);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+
+</body>
+</html>
