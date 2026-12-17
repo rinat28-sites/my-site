@@ -1,0 +1,96 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт секции робототехники</title>
+<style>
+
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/unbounded-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/unbounded-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Lora-500.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Lora-600.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Lora-700.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/PlayfairDisplay-600.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/PlayfairDisplay-700.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/PlayfairDisplay-800.woff2") format("woff2"); }
+
+:root {
+  --canvas: #0d172b; --surface: #14233d; --text: #f0f6ff; --muted: #94a8c7;
+  --line: #243a5c; --primary: #22d3ee; --primary-ink: #08202a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--canvas); color: var(--text); font-family: Manrope, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 44px; }
+header { height: 68px; border-bottom: 1px solid var(--line); }
+.nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; white-space: nowrap; }
+.logo svg { width: 25px; height: 25px; color: var(--primary); flex-shrink: 0; }
+.menu { display: flex; gap: 26px; list-style: none; }
+.menu a { color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500; }
+.head-right { display: flex; align-items: center; gap: 18px; }
+.phone { color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.head-btn { padding: 8px 17px; border-radius: 100px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.hero { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 52px; align-items: center; padding-top: 28px; padding-bottom: 26px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 100px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--primary); font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
+.badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+h1 { font-family: Unbounded, sans-serif; font-weight: 600; font-size: 33px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 14px; }
+.lead { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 540px; margin-bottom: 20px; }
+.actions { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 100px; background: var(--primary); color: var(--primary-ink); font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.25); white-space: nowrap; }
+.btn-ghost { color: var(--text); font-weight: 600; font-size: 14.5px; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; white-space: nowrap; }
+.facts { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 13px; }
+.facts span { display: inline-flex; align-items: center; gap: 6px; }
+.facts svg { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
+.visual { position: relative; height: 410px; }
+.visual img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; display: block; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+.float-card { position: absolute; left: -22px; bottom: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; box-shadow: 0 16px 36px rgba(0,0,0,.35); }
+.float-card b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+.float-card span { font-size: 13px; color: var(--muted); }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 28px; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.svc b { font-size: 15px; font-weight: 700; }
+.svc span { color: var(--primary); font-weight: 800; font-size: 15px; white-space: nowrap; }
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  header, .nav { height: 62px; }
+  .menu, .head-btn { display: none; }
+  .phone { font-size: 14px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); }
+  .logo { font-size: 17px; }
+  .logo svg { width: 22px; height: 22px; }
+  .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 22px; padding-bottom: 20px; }
+  .badge { font-size: 11.5px; padding: 5px 11px; margin-bottom: 12px; }
+  h1 { font-size: 21px; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+  .lead { font-size: 14.5px; line-height: 1.48; margin-bottom: 18px; }
+  .actions { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 16px; }
+  .btn { width: 100%; padding: 14px 20px; font-size: 15px; }
+  .btn-ghost { display: none; }
+  .facts { gap: 10px 14px; font-size: 12px; }
+  .visual { height: 250px; }
+  .visual img { border-radius: 16px; }
+  .float-card { left: 12px; bottom: 12px; padding: 10px 14px; border-radius: 12px; }
+  .float-card b { font-size: 13.5px; }
+  .float-card span { font-size: 11.5px; }
+  .services { grid-template-columns: 1fr; gap: 10px; }
+}
+</style></head><body>
+<header><div class="container nav">
+  <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 13h.01M15 13h.01M9 17h6M2 12v4M22 12v4"/></svg><span>РобоКласс</span></a>
+  <ul class="menu"><li><a href="#">Программы</a></li><li><a href="#">Преподаватели</a></li><li><a href="#">Расписание</a></li><li><a href="#">Цены</a></li></ul>
+  <div class="head-right"><a class="phone" href="tel:+74950000000">+7 (495) 340-88-12</a><a class="head-btn" href="#">Заказать звонок</a></div>
+</div></header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="badge"><i></i>Детям 6–14 лет · Группы до 8 человек</div>
+      <h1>Робототехника для детей 6–14 лет – первое занятие бесплатно</h1>
+      <p class="lead">Собираем механизмы из LEGO и программируем на Arduino. Развиваем логику и инженерное мышление.</p>
+      <div class="actions"><a class="btn" href="#">Записаться на пробный урок</a><a class="btn-ghost" href="#">Программы курса</a></div>
+      <div class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Опытные наставники</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Всё оборудование наше</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Рядом с метро</span></div>
+    </div>
+    <div class="visual">
+      <img src="assets/hero.jpg" alt="Сайт секции робототехники">
+      <div class="float-card"><b>Пробный урок – 0 ₽</b><span>Суббота и воскресенье · 90 минут</span></div>
+    </div>
+  </section>
+  <section class="services"><div class="svc"><b>6–9 лет: LEGO</b><span>механика</span></div><div class="svc"><b>10–14 лет: Arduino</b><span>код и схемы</span></div><div class="svc"><b>Мини-группы</b><span>до 8 детей</span></div></section>
+</main>
+</body></html>

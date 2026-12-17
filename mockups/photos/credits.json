@@ -1,0 +1,47 @@
+[
+  {
+    "niche": "shin",
+    "key": "shin",
+    "idx": 2,
+    "file": "mockups/candidates2/shin-2.jpg",
+    "title": "Tire Thread",
+    "url": "https://cdn.stocksnap.io/img-thumbs/960w/MUVDMYQQXF.jpg",
+    "license": "cc0"
+  },
+  {
+    "niche": "flowers",
+    "key": "flowers",
+    "idx": 2,
+    "file": "mockups/candidates2/flowers-2.jpg",
+    "title": "Florist shop, pink roses. View",
+    "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZyZmxvd2Vyc19yb3Nlc19waW5rX3Jvc2VzLWJfMS1pbWFnZV8xLmpwZw.jpg",
+    "license": "cc0"
+  },
+  {
+    "niche": "tm",
+    "key": "tm",
+    "idx": 2,
+    "file": "mockups/candidates/tm-2.jpg",
+    "title": "Two Person Shaking Each Others Hands - Credit to http://homedust.com/",
+    "url": "https://live.staticflickr.com/1728/28861151058_f26227ac42_b.jpg",
+    "license": "by"
+  },
+  {
+    "niche": "robot",
+    "key": "robot",
+    "idx": 5,
+    "file": "mockups/candidates4/robot-5.jpg",
+    "title": "MICS 2007 (robotics competition) - 123",
+    "url": "https://live.staticflickr.com/188/468781489_3ce14f3050_b.jpg",
+    "license": "by-sa"
+  },
+  {
+    "niche": "groom",
+    "key": "groom",
+    "idx": 0,
+    "file": "mockups/candidates/groom-0.jpg",
+    "title": "Pet being groomed",
+    "url": "https://live.staticflickr.com/65535/51288548903_b8efb5a977_b.jpg",
+    "license": "by"
+  }
+]
