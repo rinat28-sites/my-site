@@ -10,12 +10,16 @@ const pw = req("playwright-core");
 const sharp = req("sharp");
 const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
+const only = process.argv[2];
+const activeSlugs = only ? only.split(",") : null;
+
 const NICHES = [
   {
     slug: "shinmontazh",
     caption: "Сайт шиномонтажки",
     mockSub: "Тёмный лендинг автосервиса с онлайн-записью и прайсом",
     bg: "#23262b", ink: "#f6f7f9", soft: "#a3aab5", accent: "#f97316", glow: "rgba(249,115,22,.22)",
+    photo: "new-shinmontazh.webp", imgPos: "45% center",
     site: {
       brand: "КОЛЕСО 24", icon: "wheel",
       menu: ["Услуги", "Цены", "Отзывы", "Контакты"], phone: "+7 (495) 120-45-67",
@@ -35,6 +39,7 @@ const NICHES = [
     caption: "Лендинг по доставке цветов",
     mockSub: "Нежный дизайн магазина букетов с быстрым заказом",
     bg: "#faf2ef", ink: "#33272a", soft: "#6f5b60", accent: "#b85c6e", glow: "rgba(184,92,110,.14)",
+    photo: "new-flowers.jpg", imgPos: "center 65%",
     site: {
       brand: "Флёр", icon: "flower",
       menu: ["Каталог", "Поводы", "Доставка", "Отзывы"], phone: "+7 (495) 280-15-30",
@@ -43,7 +48,7 @@ const NICHES = [
       lead: "Соберём букет под ваш повод и бюджет. Перед отправкой курьера пришлём фото готовой композиции.",
       cta: "Выбрать букет", secondary: "Собрать свой",
       facts: ["Фото перед доставкой", "Открытка в подарок", "Свежесть 7 дней"],
-      cardTitle: "Букет дня", cardText: "Пионовидные розы · 2 490 ₽",
+      cardTitle: "Букет дня", cardText: "Красные розы · 2 490 ₽",
       services: [["Розы и пионы", "от 2 490 ₽"], ["Авторские букеты", "от 3 200 ₽"], ["Цветы в коробке", "от 2 800 ₽"]],
       canvas: "#fffaf8", surface: "#ffffff", text: "#33272a", muted: "#7a686c", line: "#eadcd8",
       primary: "#b85c6e", primaryInk: "#ffffff", fontHead: "Playfair Display", fontBody: "Manrope", headWeight: 700, dark: false
@@ -54,6 +59,7 @@ const NICHES = [
     caption: "Сайт по регистрации товарных знаков",
     mockSub: "Строгий сайт юридических услуг с проверкой названия",
     bg: "#f1f4f9", ink: "#0f2547", soft: "#4b5c78", accent: "#1d4ed8", glow: "rgba(29,78,216,.10)",
+    photo: "new-trademark.jpg", imgPos: "center 65%",
     site: {
       brand: "ПатентБюро ®", icon: "shield",
       menu: ["Услуги", "Стоимость", "Этапы", "Кейсы"], phone: "+7 (495) 980-44-21",
@@ -73,6 +79,7 @@ const NICHES = [
     caption: "Сайт секции робототехники",
     mockSub: "Технологичный лендинг детского кружка с записью на пробный урок",
     bg: "#0b1426", ink: "#f0f6ff", soft: "#93a4c0", accent: "#22d3ee", glow: "rgba(34,211,238,.18)",
+    photo: "new-robotics.png", imgPos: "center center", imgFit: "contain", imgBg: "#f7f9fc", crop: { left: 12, top: 22, width: 246, height: 256 },
     site: {
       brand: "РобоКласс", icon: "bot",
       menu: ["Программы", "Преподаватели", "Расписание", "Цены"], phone: "+7 (495) 340-88-12",
@@ -92,6 +99,7 @@ const NICHES = [
     caption: "Сайт студии груминга",
     mockSub: "Тёплый лендинг салона для питомцев с онлайн-записью",
     bg: "#f7f1e8", ink: "#332a22", soft: "#746558", accent: "#a66a45", glow: "rgba(166,106,69,.14)",
+    photo: "groom.jpg",
     site: {
       brand: "Лапа и Стиль", icon: "paw",
       menu: ["Услуги и цены", "Грумеры", "Отзывы", "Контакты"], phone: "+7 (495) 210-67-43",
@@ -106,7 +114,7 @@ const NICHES = [
       primary: "#9c6240", primaryInk: "#ffffff", fontHead: "Lora", fontBody: "Manrope", headWeight: 700, dark: false
     }
   }
-];
+].filter((n) => !activeSlugs || activeSlugs.includes(n.slug));
 
 const ICONS = {
   wheel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.3 4.3M14.1 14.1l4.3 4.3M18.4 5.6l-4.3 4.3M9.9 14.1l-4.3 4.3"/></svg>`,
@@ -163,7 +171,7 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
 .facts span { display: inline-flex; align-items: center; gap: 6px; }
 .facts svg { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
 .visual { position: relative; height: 410px; }
-.visual img { width: 100%; height: 100%; object-fit: cover; border-radius: ${isSerif ? "24px 24px 24px 80px" : "22px"}; display: block; box-shadow: 0 24px 50px rgba(0,0,0,${s.dark ? ".35" : ".10"}); }
+.visual img { width: 100%; height: 100%; object-fit: ${n.imgFit || "cover"}; object-position: ${n.imgPos || "center"}; background: ${n.imgBg || "transparent"}; border-radius: ${isSerif ? "24px 24px 24px 80px" : "22px"}; display: block; box-shadow: 0 24px 50px rgba(0,0,0,${s.dark ? ".35" : ".10"}); }
 .float-card { position: absolute; left: -22px; bottom: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; box-shadow: 0 16px 36px rgba(0,0,0,${s.dark ? ".35" : ".10"}); }
 .float-card b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
 .float-card span { font-size: 13px; color: var(--muted); }
@@ -209,7 +217,7 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
       <div class="facts">${s.facts.map((f) => `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>${f}</span>`).join("")}</div>
     </div>
     <div class="visual">
-      <img src="assets/hero.jpg" alt="${n.caption}">
+      <img src="assets/${n.photo && n.photo.endsWith(".png") ? "hero.png" : "hero.jpg"}" alt="${n.caption}">
       <div class="float-card"><b>${s.cardTitle}</b><span>${s.cardText}</span></div>
     </div>
   </section>
@@ -223,8 +231,17 @@ for (const n of NICHES) {
   const dir = path.join(ROOT, "sites", n.slug);
   fs.mkdirSync(path.join(dir, "assets"), { recursive: true });
   fs.cpSync(path.join(ROOT, "fonts"), path.join(dir, "fonts"), { recursive: true });
-  const photoName = { shinmontazh: "shin", flowers: "flowers", trademark: "tm", robotics: "robot", grooming: "groom" }[n.slug];
-  fs.copyFileSync(path.join(ROOT, "photos", `${photoName}.jpg`), path.join(dir, "assets", "hero.jpg"));
+  const photoName = n.photo || ({ shinmontazh: "shin.jpg", flowers: "flowers.jpg", trademark: "tm.jpg", robotics: "robot.jpg", grooming: "groom.jpg" }[n.slug]);
+  const srcPhoto = path.join(ROOT, "photos", photoName);
+  if (n.crop) {
+    await sharp(srcPhoto).extract(n.crop).png().toFile(path.join(dir, "assets", "hero.png"));
+  } else if (photoName.endsWith(".png")) {
+    fs.copyFileSync(srcPhoto, path.join(dir, "assets", "hero.png"));
+  } else if (photoName.endsWith(".webp")) {
+    await sharp(srcPhoto).resize({ width: 1600, withoutEnlargement: true }).jpeg({ quality: 88 }).toFile(path.join(dir, "assets", "hero.jpg"));
+  } else {
+    fs.copyFileSync(srcPhoto, path.join(dir, "assets", "hero.jpg"));
+  }
   fs.writeFileSync(path.join(dir, "index.html"), siteHtml(n));
 }
 
@@ -277,14 +294,10 @@ const islW = Math.round(scrW * 0.26), islH = Math.round(scrW * 0.072);
 
 const statusIcons = (ink) => `<svg viewBox="0 0 66 12" height="${Math.round(sbFs * 0.95)}" fill="${ink}"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M29 2.2c2.9 0 5.5 1.1 7.4 3l-1.4 1.4A8.4 8.4 0 0 0 29 4.2a8.4 8.4 0 0 0-6 2.4l-1.4-1.4c1.9-1.9 4.5-3 7.4-3Zm0 3.6c1.9 0 3.6.7 4.9 2l-1.4 1.4A4.9 4.9 0 0 0 29 7.8c-1.4 0-2.6.5-3.5 1.4l-1.4-1.4c1.3-1.3 3-2 4.9-2Zm0 3.5c.9 0 1.7.4 2.3 1L29 12.6l-2.3-2.3c.6-.6 1.4-1 2.3-1Z"/><rect x="41.5" y=".8" width="20" height="10.4" rx="3" fill="none" stroke="${ink}" stroke-opacity=".45"/><rect x="43.3" y="2.6" width="14" height="6.8" rx="1.6"/><rect x="62.6" y="4" width="1.8" height="4" rx=".8" fill-opacity=".45"/></svg>`;
 
-const only = process.argv[2];
 for (const n of NICHES) {
-  if (only && n.slug !== only) continue;
   const url = `${baseUrl}/${n.slug}/`;
   const desk = await shootSite(url, 1440, 900);
   const mob = await shootSite(url, 390, 844 - 47);
-  fs.writeFileSync(path.join(ROOT, `shot-${n.slug}-desk.png`), desk);
-  fs.writeFileSync(path.join(ROOT, `shot-${n.slug}-mob.png`), mob);
 
   const sbColor = n.site.canvas;
   const sbInk = n.site.dark ? "#f8fafc" : "#14171c";
