@@ -99,7 +99,7 @@ const NICHES = [
     caption: "Сайт студии груминга",
     mockSub: "Тёплый лендинг салона для питомцев с онлайн-записью",
     bg: "#f7f1e8", ink: "#332a22", soft: "#746558", accent: "#a66a45", glow: "rgba(166,106,69,.14)",
-    photo: "groom.jpg",
+    photo: "grooming-new.jpg", imgPos: "center 45%", heroFile: "grooming.jpg",
     site: {
       brand: "Лапа и Стиль", icon: "paw",
       menu: ["Услуги и цены", "Грумеры", "Отзывы", "Контакты"], phone: "+7 (495) 210-67-43",
@@ -217,7 +217,7 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
       <div class="facts">${s.facts.map((f) => `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>${f}</span>`).join("")}</div>
     </div>
     <div class="visual">
-      <img src="assets/${n.photo && n.photo.endsWith(".png") ? "hero.png" : "hero.jpg"}" alt="${n.caption}">
+      <img src="${n.heroFile || `assets/${n.photo && n.photo.endsWith(".png") ? "hero.png" : "hero.jpg"}`}" alt="${n.caption}">
       <div class="float-card"><b>${s.cardTitle}</b><span>${s.cardText}</span></div>
     </div>
   </section>
@@ -233,7 +233,9 @@ for (const n of NICHES) {
   fs.cpSync(path.join(ROOT, "fonts"), path.join(dir, "fonts"), { recursive: true });
   const photoName = n.photo || ({ shinmontazh: "shin.jpg", flowers: "flowers.jpg", trademark: "tm.jpg", robotics: "robot.jpg", grooming: "groom.jpg" }[n.slug]);
   const srcPhoto = path.join(ROOT, "photos", photoName);
-  if (n.crop) {
+  if (n.heroFile) {
+    fs.copyFileSync(srcPhoto, path.join(dir, n.heroFile));
+  } else if (n.crop) {
     await sharp(srcPhoto).extract(n.crop).png().toFile(path.join(dir, "assets", "hero.png"));
   } else if (photoName.endsWith(".png")) {
     fs.copyFileSync(srcPhoto, path.join(dir, "assets", "hero.png"));
