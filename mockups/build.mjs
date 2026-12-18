@@ -144,36 +144,56 @@ function siteHtml(n) {
   const cb = Boolean(s.contactsBlock);
   const phoneHref = s.phoneHref || "tel:+74950000000";
   const contactsCss = cb ? `
-.contacts-section { padding: 20px 0 64px; scroll-margin-top: 20px; }
-.contacts-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 40px 44px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; box-shadow: 0 12px 32px rgba(51,42,34,.05); }
-.contacts-kicker { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--primary); }
-.contacts-card h2 { font-family: ${s.fontHead}, sans-serif; font-size: 28px; font-weight: ${s.headWeight}; line-height: 1.2; margin: 8px 0 14px; letter-spacing: -0.01em; }
-.contacts-phone { display: inline-block; font-family: ${s.fontHead}, sans-serif; font-size: 36px; font-weight: 700; color: var(--text); text-decoration: none; line-height: 1.2; margin-bottom: 10px; transition: color .15s; }
+header, .nav { height: 56px; }
+h1 { font-size: 35px; }
+.hero { padding-top: 16px; padding-bottom: 14px; gap: 40px; }
+.visual { height: 280px; }
+.badge { margin-bottom: 12px; }
+.lead { font-size: 15px; margin-bottom: 14px; }
+.actions { margin-bottom: 12px; }
+.services { padding-bottom: 12px; }
+.svc { padding: 14px 20px; }
+.contacts-section { padding: 6px 0 32px; scroll-margin-top: 16px; }
+.contacts-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; box-shadow: 0 12px 32px rgba(51,42,34,.05); }
+.contacts-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--primary); }
+.contacts-card h2 { font-family: ${s.fontHead}, sans-serif; font-size: 22px; font-weight: ${s.headWeight}; line-height: 1.2; margin: 4px 0 8px; letter-spacing: -0.01em; }
+.contacts-phone { display: inline-block; font-family: ${s.fontHead}, sans-serif; font-size: 32px; font-weight: 700; color: var(--text); text-decoration: none; line-height: 1.2; margin-bottom: 6px; transition: color .15s; }
 .contacts-phone:hover { color: var(--primary); }
-.contacts-hours { color: var(--primary); font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-.contacts-address { color: var(--muted); font-size: 15px; }
-.contacts-actions { display: flex; flex-direction: column; gap: 12px; min-width: 250px; }
+.contacts-hours { color: var(--primary); font-weight: 700; font-size: 14.5px; margin-bottom: 3px; }
+.contacts-address { color: var(--muted); font-size: 14.5px; }
+.contacts-actions { display: flex; flex-direction: column; gap: 10px; min-width: 250px; }
 .messenger-btns { display: flex; gap: 10px; }
-.msg-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); transition: transform .15s, box-shadow .15s; }
+.msg-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); transition: transform .15s, box-shadow .15s; }
 .msg-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(51,42,34,.08); }
 .msg-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 .msg-wa { background: #eaf7ee; color: #1f7a3d; border-color: #cdebd6; }
 .msg-tg { background: #eaf3fb; color: #246b9e; border-color: #d2e5f5; }
-.site-footer { border-top: 1px solid var(--line); padding: 26px 0; background: #f8f2e8; }
+.site-footer { border-top: 1px solid var(--line); padding: 22px 0; background: #f8f2e8; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); }
 .footer-phone { font-weight: 800; color: var(--text); text-decoration: none; font-size: 16px; white-space: nowrap; }
 .footer-phone:hover { color: var(--primary); }
 .mobile-bar { display: none; }` : "";
   const contactsMobCss = cb ? `
-  body { padding-bottom: 76px; }
-  .nav { gap: 10px; }
-  .logo { font-size: 15.5px; gap: 7px; }
-  .logo svg { width: 20px; height: 20px; }
-  .phone { font-size: 13px; padding: 6px 11px; }
-  .contacts-section { padding: 12px 0 48px; }
-  .contacts-card { padding: 26px 22px; border-radius: 18px; gap: 22px; }
-  .contacts-card h2 { font-size: 22px; }
-  .contacts-phone { font-size: 29px; }
+  body { padding-bottom: 72px; }
+  header, .nav { height: 56px; }
+  .nav { gap: 8px; }
+  .logo { font-size: 15px; gap: 6px; }
+  .logo svg { width: 19px; height: 19px; }
+  .phone { font-size: 12.5px; padding: 6px 10px; }
+  .hero { padding-top: 16px; padding-bottom: 14px; gap: 14px; }
+  .badge { margin-bottom: 10px; }
+  h1 { font-size: 25px; margin-bottom: 10px; }
+  .lead { font-size: 13.5px; margin-bottom: 14px; }
+  .actions { margin-bottom: 12px; }
+  .visual { height: 165px; }
+  .visual img { object-position: center 40%; }
+  .services { gap: 8px; padding-bottom: 14px; }
+  .svc { padding: 10px 14px; }
+  .svc b, .svc span { font-size: 13.5px; }
+  .contacts-section { padding: 8px 0 36px; }
+  .contacts-card { padding: 20px 18px; border-radius: 16px; gap: 16px; }
+  .contacts-card h2 { font-size: 20px; margin: 4px 0 8px; }
+  .contacts-phone { font-size: 27px; margin-bottom: 6px; }
   .contacts-actions { width: 100%; min-width: 0; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
   .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(253,250,245,.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(51,42,34,.08); }

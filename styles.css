@@ -398,6 +398,12 @@ button { cursor: pointer; }
   font-size: 14px;
   line-height: 1.6;
 }
+.work-phone-line {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
 
 .work-cta {
   display: flex;
