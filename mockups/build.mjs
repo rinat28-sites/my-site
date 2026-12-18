@@ -217,7 +217,7 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
       <div class="facts">${s.facts.map((f) => `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>${f}</span>`).join("")}</div>
     </div>
     <div class="visual">
-      <img src="${n.heroFile || `assets/${n.photo && n.photo.endsWith(".png") ? "hero.png" : "hero.jpg"}`}" alt="${n.caption}">
+      <img src="${n.heroFile ? `./${n.heroFile}` : `assets/${n.photo && n.photo.endsWith(".png") ? "hero.png" : "hero.jpg"}`}" alt="${n.caption}">
       <div class="float-card"><b>${s.cardTitle}</b><span>${s.cardText}</span></div>
     </div>
   </section>
