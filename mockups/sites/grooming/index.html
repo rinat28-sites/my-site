@@ -79,6 +79,23 @@ h1 { font-size: 35px; }
 .footer-phone { font-weight: 800; color: var(--text); text-decoration: none; font-size: 16px; white-space: nowrap; }
 .footer-phone:hover { color: var(--primary); }
 .mobile-bar { display: none; }
+.showcase-section { margin: 16px 0 64px; padding: 44px 48px; background: linear-gradient(135deg, #f5eadb 0%, #fbf7f0 100%); border: 1px solid var(--line); border-radius: 26px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center; overflow: hidden; }
+.showcase-info h2 { font-family: Lora, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.18; margin: 14px 0; letter-spacing: -0.015em; }
+.showcase-info > p { color: var(--muted); font-size: 16px; line-height: 1.55; margin-bottom: 22px; max-width: 500px; }
+.showcase-list { list-style: none; display: grid; gap: 12px; margin-bottom: 22px; }
+.showcase-list li { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 600; }
+.showcase-check { width: 24px; height: 24px; border-radius: 50%; background: #ead9c6; color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.showcase-check svg { width: 13px; height: 13px; }
+.showcase-hint { font-size: 13px; color: var(--muted); font-style: italic; }
+.showcase-phone-wrap { display: flex; justify-content: center; }
+.phone-mockup { position: relative; width: 240px; height: 500px; background: #231c16; border-radius: 40px; padding: 10px; box-shadow: 0 28px 56px rgba(51,42,34,.22), inset 0 0 0 2px #4d4034; transform: rotate(2deg); transition: transform .3s ease; flex-shrink: 0; }
+.phone-mockup:hover { transform: rotate(0deg); }
+.phone-mockup-notch { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 76px; height: 20px; background: #231c16; border-radius: 12px; z-index: 3; }
+.phone-mockup-status { height: 30px; border-radius: 28px 28px 0 0; background: #fdfaf5; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 11px; font-weight: 700; color: #332a22; position: relative; z-index: 2; }
+.phone-mockup-signal { font-size: 10px; color: #5c4f43; }
+.phone-mockup-view { height: 450px; border-radius: 0 0 28px 28px; overflow: hidden; background: #fdfaf5; }
+.phone-mockup-view img { display: block; width: 100%; height: auto; transition: transform 3.2s ease-in-out; }
+.phone-mockup:hover .phone-mockup-view img { transform: translateY(-160px); }
 @media (max-width: 768px) {
   .container { padding: 0 20px; }
   header, .nav { height: 62px; }
@@ -122,6 +139,14 @@ h1 { font-size: 35px; }
   .contacts-card h2 { font-size: 20px; margin: 4px 0 8px; }
   .contacts-phone { font-size: 27px; margin-bottom: 6px; }
   .contacts-actions { width: 100%; min-width: 0; }
+  .showcase-section { grid-template-columns: 1fr; padding: 28px 20px; gap: 28px; margin: 8px 0 44px; border-radius: 20px; }
+  .showcase-info h2 { font-size: 26px; margin: 12px 0; }
+  .showcase-info > p { font-size: 15px; margin-bottom: 18px; }
+  .showcase-list li { font-size: 14px; align-items: flex-start; }
+  .showcase-hint { display: none; }
+  .phone-mockup { transform: none; margin: 0 auto; }
+  .phone-mockup:hover { transform: none; }
+  .phone-mockup:hover .phone-mockup-view img { transform: none; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
   .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(253,250,245,.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(51,42,34,.08); }
   .mobile-bar-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; }
@@ -165,6 +190,29 @@ h1 { font-size: 35px; }
         <div class="messenger-btns">
           <a class="msg-btn msg-wa" href="#" aria-label="WhatsApp (ссылка-заглушка)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-3.4-1.1-5.6-4.5-5.8-4.7-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3-.1.5.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.6.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l2.1 1c.2.1.4.2.4.3.1.2.1.8-.2 1.4Z"/></svg>WhatsApp</a>
           <a class="msg-btn msg-tg" href="#" aria-label="Telegram (ссылка-заглушка)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3L18.8 19c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.4-.9.4l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.2 12.6l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.5.2 1.4 1.1Z"/></svg>Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase-section" id="mobile">
+    <div class="showcase-info">
+      <span class="badge"><i></i>Мобильная версия</span>
+      <h2>Адаптив под смартфон</h2>
+      <p>С сайтом удобно записаться прямо с телефона: номер всегда на виду в шапке, а кнопки «Позвонить» и «Записаться» закреплены внизу экрана.</p>
+      <ul class="showcase-list">
+        <li><span class="showcase-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Звонок в один тап – +7 (495) 210-67-43</li>
+        <li><span class="showcase-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Крупные кнопки записи и понятный прайс</li>
+        <li><span class="showcase-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Читаемые фото и контакты без горизонтального скролла</li>
+      </ul>
+      <span class="showcase-hint">Наведите курсор на смартфон, чтобы пролистать к контактам</span>
+    </div>
+    <div class="showcase-phone-wrap">
+      <div class="phone-mockup">
+        <div class="phone-mockup-notch"></div>
+        <div class="phone-mockup-status"><span>9:41</span><span class="phone-mockup-signal">5G ▰</span></div>
+        <div class="phone-mockup-view">
+          <img src="./grooming-mobile-preview.jpg" alt="Мобильная версия сайта студии груминга на смартфоне" width="390" height="1080" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
