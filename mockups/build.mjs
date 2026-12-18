@@ -111,7 +111,9 @@ const NICHES = [
       cardTitle: "Стрижка от 1 500 ₽", cardText: "Займёт 1–1,5 часа · Фото после",
       services: [["Гигиеническая стрижка", "от 1 500 ₽"], ["Комплексный уход", "от 2 800 ₽"], ["Мытьё и сушка", "от 1 200 ₽"]],
       canvas: "#fdfaf5", surface: "#ffffff", text: "#332a22", muted: "#7a6c5f", line: "#e8dfd2",
-      primary: "#9c6240", primaryInk: "#ffffff", fontHead: "Lora", fontBody: "Manrope", headWeight: 700, dark: false
+      primary: "#9c6240", primaryInk: "#ffffff", fontHead: "Lora", fontBody: "Manrope", headWeight: 700, dark: false,
+      contactsBlock: true, phoneHref: "tel:+74952106743",
+      hours: "Ежедневно с 9:00 до 21:00", address: "Москва, ул. Лесная, д. 12", shortAddress: "Москва, ул. Лесная, 12"
     }
   }
 ].filter((n) => !activeSlugs || activeSlugs.includes(n.slug));
@@ -139,6 +141,78 @@ function siteHtml(n) {
   const isSerif = s.fontHead === "Playfair Display" || s.fontHead === "Lora";
   const heroSize = s.fontHead === "Unbounded" ? "33px" : s.fontHead === "Lora" ? "41px" : isSerif ? "44px" : "38px";
   const mobSize = s.fontHead === "Unbounded" ? "21px" : isSerif ? "27px" : "26px";
+  const cb = Boolean(s.contactsBlock);
+  const phoneHref = s.phoneHref || "tel:+74950000000";
+  const contactsCss = cb ? `
+.contacts-section { padding: 20px 0 64px; scroll-margin-top: 20px; }
+.contacts-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 40px 44px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; box-shadow: 0 12px 32px rgba(51,42,34,.05); }
+.contacts-kicker { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--primary); }
+.contacts-card h2 { font-family: ${s.fontHead}, sans-serif; font-size: 28px; font-weight: ${s.headWeight}; line-height: 1.2; margin: 8px 0 14px; letter-spacing: -0.01em; }
+.contacts-phone { display: inline-block; font-family: ${s.fontHead}, sans-serif; font-size: 36px; font-weight: 700; color: var(--text); text-decoration: none; line-height: 1.2; margin-bottom: 10px; transition: color .15s; }
+.contacts-phone:hover { color: var(--primary); }
+.contacts-hours { color: var(--primary); font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.contacts-address { color: var(--muted); font-size: 15px; }
+.contacts-actions { display: flex; flex-direction: column; gap: 12px; min-width: 250px; }
+.messenger-btns { display: flex; gap: 10px; }
+.msg-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); transition: transform .15s, box-shadow .15s; }
+.msg-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(51,42,34,.08); }
+.msg-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+.msg-wa { background: #eaf7ee; color: #1f7a3d; border-color: #cdebd6; }
+.msg-tg { background: #eaf3fb; color: #246b9e; border-color: #d2e5f5; }
+.site-footer { border-top: 1px solid var(--line); padding: 26px 0; background: #f8f2e8; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); }
+.footer-phone { font-weight: 800; color: var(--text); text-decoration: none; font-size: 16px; white-space: nowrap; }
+.footer-phone:hover { color: var(--primary); }
+.mobile-bar { display: none; }` : "";
+  const contactsMobCss = cb ? `
+  body { padding-bottom: 76px; }
+  .nav { gap: 10px; }
+  .logo { font-size: 15.5px; gap: 7px; }
+  .logo svg { width: 20px; height: 20px; }
+  .phone { font-size: 13px; padding: 6px 11px; }
+  .contacts-section { padding: 12px 0 48px; }
+  .contacts-card { padding: 26px 22px; border-radius: 18px; gap: 22px; }
+  .contacts-card h2 { font-size: 22px; }
+  .contacts-phone { font-size: 29px; }
+  .contacts-actions { width: 100%; min-width: 0; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(253,250,245,.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(51,42,34,.08); }
+  .mobile-bar-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; }
+  .mobile-bar-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .mobile-bar-call { background: var(--primary); color: var(--primary-ink); }
+  .mobile-bar-book { background: var(--surface); color: var(--text); border: 1px solid var(--line); }` : "";
+  const phoneSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>`;
+  const contactsHtml = cb ? `
+  <section class="contacts-section" id="contacts">
+    <div class="contacts-card">
+      <div class="contacts-main">
+        <span class="contacts-kicker">Контакты</span>
+        <h2>Запишитесь на уход за питомцем</h2>
+        <a class="contacts-phone" href="${phoneHref}">${s.phone}</a>
+        <p class="contacts-hours">${s.hours}</p>
+        <p class="contacts-address">${s.address}</p>
+      </div>
+      <div class="contacts-actions">
+        <a class="btn" href="${phoneHref}">Позвонить в салон</a>
+        <div class="messenger-btns">
+          <a class="msg-btn msg-wa" href="#" aria-label="WhatsApp (ссылка-заглушка)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-3.4-1.1-5.6-4.5-5.8-4.7-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3-.1.5.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.6.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l2.1 1c.2.1.4.2.4.3.1.2.1.8-.2 1.4Z"/></svg>WhatsApp</a>
+          <a class="msg-btn msg-tg" href="#" aria-label="Telegram (ссылка-заглушка)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3L18.8 19c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.4-.9.4l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.2 12.6l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.5.2 1.4 1.1Z"/></svg>Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>` : "";
+  const footerHtml = cb ? `
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 · ${s.brand} – груминг собак и кошек</span>
+    <span>${s.shortAddress}</span>
+    <a class="footer-phone" href="${phoneHref}">${s.phone}</a>
+  </div>
+</footer>
+<div class="mobile-bar">
+  <a class="mobile-bar-btn mobile-bar-call" href="${phoneHref}">${phoneSvg}Позвонить</a>
+  <a class="mobile-bar-btn mobile-bar-book" href="#contacts">Записаться</a>
+</div>` : "";
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${n.caption}</title>
 <style>
@@ -179,6 +253,7 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
 .svc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .svc b { font-size: 15px; font-weight: 700; }
 .svc span { color: var(--primary); font-weight: 800; font-size: 15px; white-space: nowrap; }
+${contactsCss}
 @media (max-width: 768px) {
   .container { padding: 0 20px; }
   header, .nav { height: 62px; }
@@ -200,12 +275,13 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
   .float-card b { font-size: 13.5px; }
   .float-card span { font-size: 11.5px; }
   .services { grid-template-columns: 1fr; gap: 10px; }
+${contactsMobCss}
 }
 </style></head><body>
 <header><div class="container nav">
   <a class="logo" href="#">${ICONS[s.icon]}<span>${s.brand}</span></a>
-  <ul class="menu">${s.menu.map((m) => `<li><a href="#">${m}</a></li>`).join("")}</ul>
-  <div class="head-right"><a class="phone" href="tel:+74950000000">${s.phone}</a><a class="head-btn" href="#">Заказать звонок</a></div>
+  <ul class="menu">${s.menu.map((m) => `<li><a href="${cb && m === "Контакты" ? "#contacts" : "#"}">${m}</a></li>`).join("")}</ul>
+  <div class="head-right"><a class="phone" href="${phoneHref}">${s.phone}</a><a class="head-btn" href="${cb ? "#contacts" : "#"}">Заказать звонок</a></div>
 </div></header>
 <main class="container">
   <section class="hero">
@@ -213,7 +289,7 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
       <div class="badge"><i></i>${s.badge}</div>
       <h1>${s.h1}</h1>
       <p class="lead">${s.lead}</p>
-      <div class="actions"><a class="btn" href="#">${s.cta}</a><a class="btn-ghost" href="#">${s.secondary}</a></div>
+      <div class="actions"><a class="btn" href="${cb ? "#contacts" : "#"}">${s.cta}</a><a class="btn-ghost" href="#">${s.secondary}</a></div>
       <div class="facts">${s.facts.map((f) => `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>${f}</span>`).join("")}</div>
     </div>
     <div class="visual">
@@ -222,7 +298,9 @@ h1 { font-family: ${s.fontHead}, sans-serif; font-weight: ${s.headWeight}; font-
     </div>
   </section>
   <section class="services">${s.services.map(([t, p]) => `<div class="svc"><b>${t}</b><span>${p}</span></div>`).join("")}</section>
+${contactsHtml}
 </main>
+${footerHtml}
 </body></html>`;
 }
 
@@ -245,6 +323,11 @@ for (const n of NICHES) {
     fs.copyFileSync(srcPhoto, path.join(dir, "assets", "hero.jpg"));
   }
   fs.writeFileSync(path.join(dir, "index.html"), siteHtml(n));
+}
+
+if (process.argv.includes("--html-only")) {
+  console.log("HTML демо-сайтов обновлён без пересборки мокапов.");
+  process.exit(0);
 }
 
 // ---------- 2. Статический сервер ----------
