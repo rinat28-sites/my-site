@@ -197,7 +197,7 @@
       }
 
       if (!isValidContact(contact)) {
-        setError('f-contact', 'err-contact', 'Введите телефон (от 10 цифр), почту или @username в Telegram');
+        setError('f-contact', 'err-contact', 'Введите телефон (от 10 цифр), почту или ник в Telegram');
         ok = false;
       } else {
         setError('f-contact', 'err-contact', '');

@@ -22,7 +22,7 @@ const NICHES = [
     photo: "new-shinmontazh.webp", imgPos: "45% center",
     site: {
       brand: "КОЛЕСО 24", icon: "wheel",
-      menu: ["Услуги", "Цены", "Отзывы", "Контакты"], phone: "+7 (495) 120-45-67",
+      menu: ["Услуги", "Цены", "Отзывы", "Контакты"], phone: "+7 (908) 905-10-79",
       badge: "Круглосуточно · Без очереди",
       h1: "Шиномонтаж 24/7 – запись за 30 минут",
       lead: "Переобувка, балансировка и ремонт проколов за 20–40 минут. Приезжайте по записи – мастер уже ждёт вас.",
@@ -42,7 +42,7 @@ const NICHES = [
     photo: "new-flowers.jpg", imgPos: "center 65%",
     site: {
       brand: "Флёр", icon: "flower",
-      menu: ["Каталог", "Поводы", "Доставка", "Отзывы"], phone: "+7 (495) 280-15-30",
+      menu: ["Каталог", "Поводы", "Доставка", "Отзывы"], phone: "+7 (908) 905-10-79",
       badge: "Свежие цветы · Доставка по Москве",
       h1: "Доставка свежих букетов по Москве за 2 часа",
       lead: "Соберём букет под ваш повод и бюджет. Перед отправкой курьера пришлём фото готовой композиции.",
@@ -62,7 +62,7 @@ const NICHES = [
     photo: "new-trademark.jpg", imgPos: "center 65%",
     site: {
       brand: "ПатентБюро ®", icon: "shield",
-      menu: ["Услуги", "Стоимость", "Этапы", "Кейсы"], phone: "+7 (495) 980-44-21",
+      menu: ["Услуги", "Стоимость", "Этапы", "Кейсы"], phone: "+7 (908) 905-10-79",
       badge: "Сопровождение в Роспатенте",
       h1: "Регистрация товарного знака под ключ – от заявки до свидетельства",
       lead: "Проверим уникальность обозначения, подготовим документы и сопроводим заявку до получения свидетельства.",
@@ -82,7 +82,7 @@ const NICHES = [
     photo: "new-robotics.png", imgPos: "center center", imgFit: "contain", imgBg: "#f7f9fc", crop: { left: 12, top: 22, width: 246, height: 256 },
     site: {
       brand: "РобоКласс", icon: "bot",
-      menu: ["Программы", "Преподаватели", "Расписание", "Цены"], phone: "+7 (495) 340-88-12",
+      menu: ["Программы", "Преподаватели", "Расписание", "Цены"], phone: "+7 (908) 905-10-79",
       badge: "Детям 6–14 лет · Группы до 8 человек",
       h1: "Робототехника для детей 6–14 лет – первое занятие бесплатно",
       lead: "Собираем механизмы из LEGO и программируем на Arduino. Развиваем логику и инженерное мышление.",
@@ -102,7 +102,7 @@ const NICHES = [
     photo: "grooming-new.jpg", imgPos: "center 45%", heroFile: "grooming.jpg",
     site: {
       brand: "Лапа и Стиль", icon: "paw",
-      menu: ["Услуги и цены", "Грумеры", "Отзывы", "Контакты"], phone: "+7 (495) 210-67-43",
+      menu: ["Услуги и цены", "Грумеры", "Отзывы", "Контакты"], phone: "+7 (908) 905-10-79",
       badge: "Забота без стресса · Безопасная косметика",
       h1: "Груминг собак и кошек – онлайн-запись и забота без стресса",
       lead: "Стрижка, мытьё и уход за шерстью в спокойном салоне. Опытные грумеры найдут подход к любому питомцу.",
@@ -112,7 +112,7 @@ const NICHES = [
       services: [["Гигиеническая стрижка", "от 1 500 ₽"], ["Комплексный уход", "от 2 800 ₽"], ["Мытьё и сушка", "от 1 200 ₽"]],
       canvas: "#fdfaf5", surface: "#ffffff", text: "#332a22", muted: "#7a6c5f", line: "#e8dfd2",
       primary: "#9c6240", primaryInk: "#ffffff", fontHead: "Lora", fontBody: "Manrope", headWeight: 700, dark: false,
-      contactsBlock: true, showcaseBlock: true, phoneHref: "tel:+74952106743",
+      contactsBlock: true, showcaseBlock: true, phoneHref: "tel:+79089051079",
       hours: "Ежедневно с 9:00 до 21:00", address: "Москва, ул. Лесная, д. 12", shortAddress: "Москва, ул. Лесная, 12"
     }
   }
@@ -142,7 +142,7 @@ function siteHtml(n) {
   const heroSize = s.fontHead === "Unbounded" ? "33px" : s.fontHead === "Lora" ? "41px" : isSerif ? "44px" : "38px";
   const mobSize = s.fontHead === "Unbounded" ? "21px" : isSerif ? "27px" : "26px";
   const cb = Boolean(s.contactsBlock);
-  const phoneHref = s.phoneHref || "tel:+74950000000";
+  const phoneHref = s.phoneHref || "tel:+79089051079";
   const contactsCss = cb ? `
 header, .nav { height: 56px; }
 h1 { font-size: 35px; }
@@ -240,8 +240,8 @@ h1 { font-size: 35px; }
       <div class="contacts-actions">
         <a class="btn" href="${phoneHref}">Позвонить в салон</a>
         <div class="messenger-btns">
-          <a class="msg-btn msg-wa" href="#" aria-label="WhatsApp (ссылка-заглушка)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-3.4-1.1-5.6-4.5-5.8-4.7-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3-.1.5.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.6.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l2.1 1c.2.1.4.2.4.3.1.2.1.8-.2 1.4Z"/></svg>WhatsApp</a>
-          <a class="msg-btn msg-tg" href="#" aria-label="Telegram (ссылка-заглушка)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3L18.8 19c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.4-.9.4l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.2 12.6l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.5.2 1.4 1.1Z"/></svg>Telegram</a>
+          <a class="msg-btn msg-wa" href="https://wa.me/79089051079" target="_blank" rel="noopener" aria-label="Написать Ринату в WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-3.4-1.1-5.6-4.5-5.8-4.7-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.2.3-.1.5.2.4.9 1.5 1.9 2.4 1.3 1.1 2.3 1.5 2.7 1.6.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l2.1 1c.2.1.4.2.4.3.1.2.1.8-.2 1.4Z"/></svg>WhatsApp</a>
+          <a class="msg-btn msg-tg" href="https://t.me/+79089051079" target="_blank" rel="noopener" aria-label="Написать Ринату в Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3L18.8 19c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.4-.9.4l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.2 12.6l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3.2c.8-.3 1.5.2 1.4 1.1Z"/></svg>Telegram</a>
         </div>
       </div>
     </div>
@@ -272,7 +272,7 @@ h1 { font-size: 35px; }
   const footerHtml = cb ? `
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>© 2026 · ${s.brand} – груминг собак и кошек</span>
+    <span>© 2026 · ${s.brand} · Ринат</span>
     <span>${s.shortAddress}</span>
     <a class="footer-phone" href="${phoneHref}">${s.phone}</a>
   </div>
