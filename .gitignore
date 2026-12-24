@@ -1,3 +1,7 @@
 .env
 .publish/
+_workspace/
+_archive/
+oheta/
+*.bat
 start.bat.old

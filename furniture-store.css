@@ -138,7 +138,7 @@ ul { list-style: none; }
   padding-top: 72px;
   background:
     linear-gradient(105deg, rgba(249,246,240,1) 0%, rgba(249,246,240,.96) 42%, rgba(249,246,240,.55) 68%, rgba(249,246,240,.1) 100%),
-    url('living-grey.jpg') center/cover no-repeat;
+    url('assets/images/living-grey.jpg') center/cover no-repeat;
 }
 .hero__content {
   max-width: 640px;
