@@ -29,12 +29,13 @@
 - _workspace/oheta/ — рабочие материалы по шиномонтажу, не для публикации
 - _archive/ — черновики и альтернативные версии: v2.html, flowers-before.html, flowers.html, furniture-store.html, tilda.html
 - mockups/sites/grooming/index.html — готовый лендинг студии груминга
+- mockups/sites/shinomontazh/index.html — готовый демо-лендинг шиномонтажа
 - 01-odnostranichnyy-site/ — учебный/рабочий проект
 - 03-stroitelnaya-kompaniya/ — проект под нишу «Строители домов и бань»
 - assets/images/ — картинки и ресурсы, включая материалы по мебели
 
 ## Статусы
-- Шиномонтаж — в портфолио; рабочие материалы в _workspace/oheta
+- Шиномонтаж — опубликован в портфолио; демо: mockups/sites/shinomontazh/
 - Цветы с доставкой — в портфолио + flowers-after.html
 - Мебель на заказ — черновик _archive/v2.html + фото в assets/images
 - Строители домов и бань — папка 03-stroitelnaya-kompaniya

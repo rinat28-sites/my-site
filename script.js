@@ -37,11 +37,13 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
   var works = cards.map(function (card) {
     var img = card.querySelector('img');
+    var demoLink = card.querySelector('.work-demo-link');
     return {
       src: img.getAttribute('src'),
       alt: img.getAttribute('alt') || '',
       title: (card.querySelector('h3') || {}).textContent || '',
-      desc: (card.querySelector('.work-body p') || {}).textContent || ''
+      desc: (card.querySelector('.work-body p') || {}).textContent || '',
+      demoHref: demoLink ? demoLink.getAttribute('href') : ''
     };
   });
 
@@ -52,6 +54,7 @@
   var lbCounter = document.getElementById('lightbox-counter');
   var lbPrev = document.getElementById('lb-prev');
   var lbNext = document.getElementById('lb-next');
+  var lbDemo = document.getElementById('lightbox-demo-link');
   var currentIndex = 0;
   var lastFocused = null;
 
@@ -63,6 +66,11 @@
     lbTitle.textContent = item.title;
     lbDesc.textContent = item.desc;
     lbCounter.textContent = (currentIndex + 1) + ' / ' + works.length;
+    if (lbDemo) {
+      lbDemo.hidden = !item.demoHref;
+      if (item.demoHref) lbDemo.setAttribute('href', item.demoHref);
+      else lbDemo.removeAttribute('href');
+    }
   }
 
   function openLightbox(index) {
@@ -96,8 +104,12 @@
   }
 
   cards.forEach(function (card, index) {
-    card.addEventListener('click', function () { openLightbox(index); });
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('.work-demo-link')) return;
+      openLightbox(index);
+    });
     card.addEventListener('keydown', function (e) {
+      if (e.target.closest('.work-demo-link')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openLightbox(index);
@@ -122,7 +134,7 @@
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
       if (e.key === 'Tab') {
-        var focusables = lightbox.querySelectorAll('button');
+        var focusables = lightbox.querySelectorAll('button, a[href]');
         var first = focusables[0];
         var last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) {
