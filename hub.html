@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои сайты — хаб</title>
+<style>
+:root{
+  --ink:#2B292E; --mute:#6b6970; --line:#e8e8ec; --soft:#F4F6FB;
+  --ok:#3E9B5F; --ok-bg:#e7f5ec; --grey-bg:#efeff2;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+body{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif; color:var(--ink); background:#e9eaee; padding:32px 16px 60px}
+.wrap{width:min(980px,96vw); margin:0 auto}
+.kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); font-weight:600}
+h1{font-size:28px; margin:6px 0 4px}
+.sub{color:var(--mute); font-size:14px; margin-bottom:26px}
+h2{font-size:17px; margin:30px 0 10px; display:flex; align-items:center; gap:10px}
+h2::after{content:""; flex:1; height:1px; background:var(--line)}
+.card{background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+table{width:100%; border-collapse:collapse; font-size:14px}
+td,th{padding:10px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle}
+tr:last-child td{border-bottom:none}
+th{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); font-weight:600; background:var(--soft)}
+.badge{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap}
+.b-ok{background:var(--ok-bg); color:var(--ok)}
+.b-grey{background:var(--grey-bg); color:var(--mute)}
+.btn{display:inline-block; padding:6px 16px; border-radius:8px; background:var(--ink); color:#fff; font-size:13px; font-weight:600; text-decoration:none}
+.btn:hover{background:#000}
+.path{font-family:Consolas,Menlo,monospace; font-size:12px; color:var(--mute)}
+.foot{margin-top:34px; font-size:12.5px; color:var(--mute); line-height:1.7; border-top:1px dashed var(--line); padding-top:14px}
+@media (max-width:640px){ td,th{padding:8px 10px; font-size:13px} .path{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">my-site · GitHub Pages</div>
+  <h1>Мои сайты</h1>
+  <div class="sub">Основные страницы и HTML-черновики. Все ссылки относительные и открываются в новой вкладке.</div>
+
+  <h2>Основные страницы</h2>
+  <div class="card">
+  <table>
+    <tr><th>Ниша / название</th><th style="width:130px">Статус</th><th style="width:130px">Тип</th><th style="width:110px"></th></tr>
+    <tr><td>Портфолио <div class="path">index.html</div></td><td><span class="badge b-ok">опубликовано</span></td><td>портфолио</td><td><a class="btn" href="index.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Шиномонтаж <div class="path">mockups/sites/shinomontazh/</div></td><td><span class="badge b-ok">опубликовано</span></td><td>лендинг</td><td><a class="btn" href="mockups/sites/shinomontazh/" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Груминг <div class="path">mockups/sites/grooming/index.html</div></td><td><span class="badge b-ok">опубликовано</span></td><td>лендинг</td><td><a class="btn" href="mockups/sites/grooming/index.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Стройка <div class="path">03-stroitelnaya-kompaniya/index.html</div></td><td><span class="badge b-ok">опубликовано</span></td><td>лендинг</td><td><a class="btn" href="03-stroitelnaya-kompaniya/index.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Цветы — доработка <div class="path">flowers-after.html</div></td><td><span class="badge b-ok">опубликовано</span></td><td>лендинг</td><td><a class="btn" href="flowers-after.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+  </table>
+  </div>
+
+  <h2>Архив и черновики</h2>
+  <div class="card">
+  <table>
+    <tr><th>Ниша / название</th><th style="width:130px">Статус</th><th style="width:130px">Тип</th><th style="width:110px"></th></tr>
+    <tr><td>Мебель на заказ — версия 2 <div class="path">mockups/archive/v2.html</div></td><td><span class="badge b-grey">архив</span></td><td>страница</td><td><a class="btn" href="mockups/archive/v2.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Цветы — до правок <div class="path">mockups/archive/flowers-before.html</div></td><td><span class="badge b-grey">архив</span></td><td>страница</td><td><a class="btn" href="mockups/archive/flowers-before.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Цветы — архивная копия <div class="path">mockups/archive/flowers.html</div></td><td><span class="badge b-grey">архив</span></td><td>страница</td><td><a class="btn" href="mockups/archive/flowers.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Цветы — версия для Tilda <div class="path">mockups/archive/tilda.html</div></td><td><span class="badge b-grey">архив</span></td><td>страница</td><td><a class="btn" href="mockups/archive/tilda.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+    <tr><td>Мебельный магазин <div class="path">mockups/archive/furniture-store.html</div></td><td><span class="badge b-grey">архив</span></td><td>страница</td><td><a class="btn" href="mockups/archive/furniture-store.html" target="_blank" rel="noopener">Открыть</a></td></tr>
+  </table>
+  </div>
+
+  <div class="foot">Постоянный адрес хаба: rinat28-sites.github.io/my-site/hub.html</div>
+
+</div>
+</body>
+</html>
