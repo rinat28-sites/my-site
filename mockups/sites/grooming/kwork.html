@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сайт студии груминга — портфолио</title>
+
+  <!-- Чтобы заменить адрес работы, измените только эту строку. -->
+  <script>const PORTFOLIO_URL = "https://kwork.ru/portfolio/24683959";</script>
+
+  <style>
+    :root {
+      --green-500: oklch(64% 0.17 151);
+      --green-600: oklch(56% 0.15 151);
+      --ink-900: oklch(25% 0.015 260);
+      --ink-600: oklch(48% 0.015 260);
+      --ink-500: oklch(56% 0.012 260);
+      --gray-100: oklch(97% 0.004 260);
+      --gray-150: oklch(95% 0.005 260);
+      --gray-200: oklch(91% 0.006 260);
+      --paper: oklch(100% 0 0);
+
+      --color-accent: var(--green-500);
+      --color-accent-hover: var(--green-600);
+      --color-text: var(--ink-900);
+      --color-muted: var(--ink-600);
+      --color-subtle: var(--ink-500);
+      --color-page: var(--gray-100);
+      --color-search: var(--gray-150);
+      --color-border: var(--gray-200);
+      --color-surface: var(--paper);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: Arial, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, input:focus-visible {
+      outline: 3px solid color-mix(in oklch, var(--color-accent) 38%, transparent);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      flex: 0 0 auto;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-main {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-surface);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: lowercase;
+    }
+
+    .search {
+      width: min(390px, 34vw);
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 13px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--color-search);
+      color: var(--color-subtle);
+    }
+
+    .search:focus-within {
+      border-color: var(--color-accent);
+      background: var(--color-surface);
+    }
+
+    .search svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .search input {
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--color-text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .search input::placeholder { color: var(--color-subtle); opacity: 1; }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--color-muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .profile-dot {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-search);
+      color: var(--color-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .categories {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 0 32px;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .categories span:first-child { color: var(--color-text); font-weight: 700; }
+    .categories .more { margin-left: auto; color: var(--color-subtle); }
+
+    .work-header {
+      flex: 0 0 auto;
+      padding: 14px 32px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--color-subtle);
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .author-avatar {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-search);
+      color: var(--color-muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 32px;
+      font-weight: 700;
+      letter-spacing: -0.45px;
+    }
+
+    .address-row {
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 5px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      background: var(--color-page);
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .address-row svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--color-subtle); }
+    .address-label { color: var(--color-muted); }
+
+    .portfolio-link {
+      color: var(--color-accent-hover);
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .portfolio-link:hover { text-decoration: underline; }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
+      color: var(--color-accent-hover);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .work-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .live-site-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 15px;
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      background: var(--color-surface);
+      color: var(--color-accent-hover);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 160ms ease-out, transform 160ms ease-out;
+    }
+
+    .live-site-link:hover {
+      background: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+      transform: translateY(-1px);
+    }
+
+    .live-site-link:active { transform: translateY(0); }
+
+    .portfolio-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      background: var(--color-page);
+    }
+
+    .grooming-slide {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    @media (max-width: 1050px) {
+      .header-main, .categories, .work-header { padding-left: 20px; padding-right: 20px; }
+      .categories { gap: 20px; }
+      .categories span:nth-child(5) { display: none; }
+      .header-actions { gap: 14px; }
+    }
+
+    @media (max-width: 760px) {
+      body { height: auto; min-height: 100dvh; overflow: visible; }
+      .header-main { height: auto; min-height: 60px; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+      .brand { font-size: 19px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .search { order: 3; width: 100%; }
+      .header-actions span:not(.profile-dot) { display: none; }
+      .categories { height: auto; min-height: 44px; gap: 18px; overflow-x: auto; }
+      .categories span:nth-child(n+4) { display: none; }
+      .categories .more { display: none; }
+      .work-header { padding-top: 16px; padding-bottom: 16px; }
+      h1 { font-size: 21px; line-height: 28px; }
+      .address-row { align-items: flex-start; flex-wrap: wrap; }
+      .address-label { width: 100%; padding-left: 24px; }
+      .portfolio-stage { min-height: 0; padding: 12px; }
+      .grooming-slide { height: auto; aspect-ratio: 3 / 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="brand" href="https://kwork.ru" target="_blank" rel="noopener" aria-label="Kwork — открыть главную страницу">
+        <span class="brand-mark" aria-hidden="true">k</span>
+        <span>KWORK</span>
+      </a>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        <input type="search" placeholder="Поиск услуг и специалистов" aria-label="Поиск услуг и специалистов">
+      </label>
+
+      <div class="header-actions" aria-label="Меню аккаунта">
+        <span>Заказы</span>
+        <span>Избранное</span>
+        <span class="profile-dot" aria-hidden="true">R</span>
+      </div>
+    </div>
+
+    <nav class="categories" aria-label="Категории услуг">
+      <span>Дизайн</span>
+      <span>Разработка и IT</span>
+      <span>Тексты и переводы</span>
+      <span>SEO и трафик</span>
+      <span>Аудио, видео, съёмка</span>
+      <span>Бизнес и жизнь</span>
+      <span class="more">Все категории</span>
+    </nav>
+  </header>
+
+  <section class="work-header" aria-labelledby="work-title">
+    <div class="work-meta">
+      <span class="author-avatar" aria-hidden="true">R</span>
+      <span>Ринат</span>
+      <span aria-hidden="true">·</span>
+      <span>Портфолио</span>
+      <span aria-hidden="true">/</span>
+      <span>Дизайн сайтов</span>
+      <span class="demo-badge">Учебная работа / демо-портфолио</span>
+    </div>
+    <h1 id="work-title">Сайт студии груминга — одностраничный лендинг с онлайн-записью</h1>
+    <div class="work-links">
+      <div class="address-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"></path>
+        </svg>
+        <span class="address-label">Адрес страницы:</span>
+        <a class="portfolio-link" id="portfolio-link" target="_blank" rel="noopener"></a>
+      </div>
+      <a class="live-site-link" href="./index.html" target="_blank" rel="noopener">Открыть живой сайт</a>
+    </div>
+  </section>
+
+  <main class="portfolio-stage">
+    <img class="grooming-slide" src="../../mockup-grooming.png" alt="Сайт студии груминга: одностраничный сайт, адаптив под телефон, ноутбук и смартфон с лендингом студии груминга" width="1320" height="880">
+  </main>
+
+  <script>
+    const portfolioLink = document.getElementById("portfolio-link");
+    portfolioLink.href = PORTFOLIO_URL;
+    portfolioLink.textContent = PORTFOLIO_URL;
+  </script>
+</body>
+</html>
