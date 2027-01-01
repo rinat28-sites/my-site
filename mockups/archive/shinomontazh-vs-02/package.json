@@ -1,0 +1,8 @@
+{
+  "name": "archive-shinomontazh-vs-02",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs --port 7202"
+  }
+}

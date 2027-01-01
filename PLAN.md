@@ -1,4 +1,4 @@
-# ПЛАН И КАРТА НИШ
+- ПЛАН И КАРТА НИШ
 
 ## Список ниш от лектора (справочник)
 1. Шиномонтаж
@@ -27,28 +27,28 @@
 
 ### Портфолио, его карточки и другие готовые страницы
 
-| Ниша / работа | Локальный путь | Живая ссылка | Статус |
-| --- | --- | --- | --- |
-| Портфолио с пятью карточками | `index.html` | https://rinat28-sites.github.io/my-site/ | Готово, опубликовано |
-| Шиномонтаж — актуальное демо из карточки | `mockups/sites/shinomontazh/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/shinomontazh/ | Готово, опубликовано и связано с карточкой |
-| Цветы с доставкой — лендинг из карточки | `mockups/sites/flowers/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/flowers/ | Готово, опубликовано |
-| Регистрация товарных знаков — лендинг из карточки | `mockups/sites/trademark/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/trademark/ | Готово, опубликовано |
-| Секция робототехники — лендинг из карточки | `mockups/sites/robotics/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/robotics/ | Готово, опубликовано |
-| Груминг — лендинг из карточки | `mockups/sites/grooming/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/grooming/ | Готово, опубликовано |
-| Цветы с доставкой — доработанная версия для Самары | `flowers-after.html` | https://rinat28-sites.github.io/my-site/flowers-after.html | Готово, опубликовано |
-| Шиномонтаж — прежняя версия «24/7» | `mockups/sites/shinmontazh/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/shinmontazh/ | Готово, прежняя версия; актуальная — `shinomontazh` |
-| Строители домов и бань — HTML-демо «КаркасДом» | `03-stroitelnaya-kompaniya/index.html` | https://rinat28-sites.github.io/my-site/03-stroitelnaya-kompaniya/ | Готово как демо; для реального кейса уточнить данные по `brief.md` |
+| Ниша / работа                                      | Локальный путь                          | Живая ссылка                                                        | Статус                                                             |     |
+| ---                                                | ---                                     | ---                                                                 | ---                                                                | --- |
+| Портфолио с пятью карточками                       | `index.html`                            | https://rinat28-sites.github.io/my-site/                            | Готово, опубликовано                                               |     |
+| Шиномонтаж — актуальное демо из карточки           | `mockups/sites/shinomontazh/index.html` | https://rinat28-sites.github.io/my-site/mockups/sites/shinomontazh/ | Готово, опубликовано и связано с карточкой                         |     |
+| Цветы с доставкой — лендинг из карточки            | `mockups/sites/flowers/index.html`      | https://rinat28-sites.github.io/my-site/mockups/sites/flowers/      | Готово, опубликовано                                               |     |
+| Регистрация товарных знаков — лендинг из карточки  | `mockups/sites/trademark/index.html`    | https://rinat28-sites.github.io/my-site/mockups/sites/trademark/    | Готово, опубликовано                                               |     |
+| Секция робототехники — лендинг из карточки         | `mockups/sites/robotics/index.html`     | https://rinat28-sites.github.io/my-site/mockups/sites/robotics/     | Готово, опубликовано                                               |     |
+| Груминг — лендинг из карточки                      | `mockups/sites/grooming/index.html`     | https://rinat28-sites.github.io/my-site/mockups/sites/grooming/     | Готово, опубликовано                                               |     |
+| Цветы с доставкой — доработанная версия для Самары | `flowers-after.html`                    | https://rinat28-sites.github.io/my-site/flowers-after.html          | Готово, опубликовано                                               |     |
+| Шиномонтаж — прежняя версия «24/7»                 | `mockups/sites/shinmontazh/index.html`  | https://rinat28-sites.github.io/my-site/mockups/sites/shinmontazh/  | Готово, прежняя версия; актуальная — `shinomontazh`                |     |
+| Строители домов и бань — HTML-демо «КаркасДом»     | `03-stroitelnaya-kompaniya/index.html`  | https://rinat28-sites.github.io/my-site/03-stroitelnaya-kompaniya/  | Готово как демо; для реального кейса уточнить данные по `brief.md` |     |
 
 ### Черновики и архив
 
-| Ниша / работа | Локальный путь | Живая ссылка | Статус |
-| --- | --- | --- | --- |
-| Учебный разбор ТЗ «Одностраничный сайт» | `01-odnostranichny-site/brief.md` | — | Черновик, только бриф |
-| Мебель на заказ — «Мебель от Ивана» | `_archive/v2.html` | — | Архив, черновик |
-| Цветы с доставкой — исходная версия | `_archive/flowers-before.html` | — | Архив |
-| Цветы с доставкой — промежуточная версия | `_archive/flowers.html` | — | Архив |
-| Цветы с доставкой — версия для Tilda | `_archive/tilda.html` | — | Архив |
-| Мебель для дома — «МебельДом» | `_archive/furniture-store.html` | — | Архив |
+| Ниша / работа                            | Локальный путь                    | Живая ссылка | Статус                |     |     |     |
+| ---                                      | ---                               | ---          | ---                   | --- | --- | --- |
+| Учебный разбор ТЗ «Одностраничный сайт»  | `01-odnostranichny-site/brief.md` | —            | Черновик, только бриф |     |     |     |
+| Мебель на заказ — «Мебель от Ивана»      | `_archive/v2.html`                | —            | Архив, черновик       |     |     |     |
+| Цветы с доставкой — исходная версия      | `_archive/flowers-before.html`    | —            | Архив                 |     |     |     |
+| Цветы с доставкой — промежуточная версия | `_archive/flowers.html`           | —            | Архив                 |     |     |     |
+| Цветы с доставкой — версия для Tilda     | `_archive/tilda.html`             | —            | Архив                 |     |     |     |
+| Мебель для дома — «МебельДом»            | `_archive/furniture-store.html`   | —            | Архив                 |     |     |     |
 
 ## Что уже есть в проекте (фактически)
 - index.html — портфолио

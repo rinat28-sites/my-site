@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20242a">
+  <meta name="description" content="VS-03 — демо сайта шиномонтажа на Просторной, 4 в Екатеринбурге. Запись через форму и подтверждение по телефону.">
+  <title>Шиномонтаж на Просторной, 4 — к своему времени</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Шиномонтаж — к началу страницы">
+        <span class="brand-mark" aria-hidden="true">Ш</span>
+        <span class="brand-name">Шиномонтаж<small>Екатеринбург · Просторная, 4</small></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#prices">Цены</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="button button-light header-booking" href="#booking">Записаться</a>
+        <a class="header-phone" href="tel:+79655228479" aria-label="Позвонить: +7 965 522-84-79">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 3.5 9.7 8 7.8 9.9c1.1 2.3 3 4.2 5.3 5.3l1.9-1.9 4.5 2.6-.5 3.5c-.2 1-1 1.6-2 1.6C9.3 20.5 3.5 14.7 3 7c0-1 .7-1.9 1.6-2l2.5-.5Z"/></svg>
+          <span>+7 (965) 522-84-79</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav container" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#booking">Записаться</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-status"><span aria-hidden="true"></span>Ежедневно · 09:00–21:00</p>
+          <h1>Шиномонтаж<br>без очереди —<br><span>к своему времени</span></h1>
+          <p class="hero-lead">Запишитесь заранее и уточните цену до приезда. Сезонная переобувка, балансировка и ремонт проколов на Просторной, 4.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+79655228479">Позвонить</a>
+            <a class="button button-ghost" href="#prices">Посмотреть цены</a>
+          </div>
+          <p class="hero-note">Запись и стоимость подтверждаются по телефону.</p>
+
+          <a class="rating" href="https://yandex.ru/maps/org/shinomontazh/90830305915/" target="_blank" rel="noopener" aria-label="Рейтинг 5,0 на Яндекс Картах — 216 оценок и 110 отзывов">
+            <strong>5,0</strong>
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <span>216 оценок · 110 отзывов<small>по данным Яндекс Карт</small></span>
+          </a>
+        </div>
+
+        <aside class="hero-booking" id="booking" aria-labelledby="booking-title" tabindex="-1">
+          <div class="booking-heading">
+            <p class="booking-kicker">Просторная ул., 4 · 09:00–21:00</p>
+            <h2 id="booking-title">Онлайн-запись</h2>
+            <p>Выберите услугу, день и время. Готовое сообщение появится сразу — останется скопировать его и позвонить.</p>
+          </div>
+
+          <form class="booking-form" id="booking-form" novalidate>
+            <fieldset class="choice-group">
+              <legend>УСЛУГА</legend>
+              <div class="choice-grid service-choices">
+                <button class="choice-button" type="button" data-choice="service" data-value="Сезонная переобувка" aria-pressed="false">Сезонная переобувка</button>
+                <button class="choice-button" type="button" data-choice="service" data-value="Балансировка" aria-pressed="false">Балансировка</button>
+                <button class="choice-button" type="button" data-choice="service" data-value="Ремонт прокола" aria-pressed="false">Ремонт прокола</button>
+                <button class="choice-button" type="button" data-choice="service" data-value="Подкачка шин" aria-pressed="false">Подкачка шин</button>
+                <button class="choice-button" type="button" data-choice="service" data-value="Датчики давления TPMS" aria-pressed="false">Датчики давления TPMS</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>ДЕНЬ</legend>
+              <div class="choice-grid day-choices" id="day-choices"></div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>ВРЕМЯ</legend>
+              <div class="choice-grid time-choices">
+                <button class="choice-button" type="button" data-choice="time" data-value="09:00" aria-pressed="false">09:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="10:00" aria-pressed="false">10:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="11:00" aria-pressed="false">11:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="12:00" aria-pressed="false">12:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="13:00" aria-pressed="false">13:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="14:00" aria-pressed="false">14:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="15:00" aria-pressed="false">15:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="16:00" aria-pressed="false">16:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="17:00" aria-pressed="false">17:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="18:00" aria-pressed="false">18:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="19:00" aria-pressed="false">19:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="20:00" aria-pressed="false">20:00</button>
+                <button class="choice-button" type="button" data-choice="time" data-value="21:00" aria-pressed="false">21:00</button>
+              </div>
+            </fieldset>
+            <noscript><p class="form-note">Для выбора на кнопках нужен JavaScript. Вы можете позвонить: +7 (965) 522-84-79.</p></noscript>
+          </form>
+
+          <div class="message-preview" id="booking-result">
+            <div class="message-heading">
+              <span>ВАШЕ СООБЩЕНИЕ</span>
+              <span class="message-state" id="message-state">3 шага</span>
+            </div>
+            <pre id="booking-result-text" aria-live="polite">Здравствуйте! Хочу записаться на шиномонтаж: [услуга], [день] в [время].</pre>
+            <div class="result-actions">
+              <button class="button button-dark" id="copy-request" type="button" disabled>Скопировать сообщение</button>
+              <a class="button button-light" href="tel:+79655228479">Позвонить</a>
+            </div>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <p class="form-note">Автоматической отправки нет. Стоимость и запись подтверждаются по телефону.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Краткая информация">
+      <div class="container facts-grid">
+        <div class="fact">
+          <span>Адрес</span>
+          <strong>Просторная ул., 4</strong>
+          <small>660 м до ост. «Улица Молодогвардейцев»</small>
+        </div>
+        <div class="fact">
+          <span>График</span>
+          <strong>09:00–21:00</strong>
+          <small>ежедневно, без перерыва</small>
+        </div>
+        <div class="fact">
+          <span>Перед визитом</span>
+          <strong>Уточните стоимость</strong>
+          <small>открытого прайса на карточке нет</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Работаем с колёсами и шинами</h2>
+          <p>Услуги собраны по открытой карточке компании и отзывам клиентов. Нужную работу и её стоимость уточните перед записью.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M16 5v7m0 8v7M5 16h7m8 0h7M8.2 8.2l5 5m5.6 5.6 5 5m0-15.6-5 5m-5.6 5.6-5 5"/></svg>
+            <h3>Сезонная переобувка</h3>
+            <p>Снятие и установка колёс, перебортовка для смены сезонной резины.</p>
+          </article>
+          <article class="service-card">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 5v11l7 4M10 25h12"/></svg>
+            <h3>Балансировка</h3>
+            <p>Балансировка после переобувки или при появлении вибрации.</p>
+          </article>
+          <article class="service-card">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 24 8M11 7l14 14M6 17l9 9M17 6l9 9"/><path d="M5 27h22"/></svg>
+            <h3>Ремонт прокола</h3>
+            <p>Осмотр повреждённой шины и ремонт прокола, если он возможен.</p>
+          </article>
+          <article class="service-card">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v14M5 23h18v4H5zM12 10h4M24 12l4 4v8"/></svg>
+            <h3>Подкачка шин</h3>
+            <p>Проверка и восстановление давления в шинах перед поездкой.</p>
+          </article>
+          <article class="service-card">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 20a8 8 0 0 1 14 0M6 16a12 12 0 0 1 20 0M13 24a4 4 0 0 1 6 0"/><circle cx="16" cy="27" r="1"/></svg>
+            <h3>Датчики давления</h3>
+            <p>Работу с датчиками TPMS и возможные доплаты уточняйте по телефону.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="prices">
+      <div class="container pricing-grid">
+        <div class="pricing-copy">
+          <p class="section-label">Прайс по радиусам</p>
+          <h2>Цену знаете до приезда</h2>
+          <p>На открытой карточке компании нет прайса. Поэтому в демо оставлены только слоты для будущих значений — без примерных или выдуманных цифр.</p>
+          <a class="text-link" href="tel:+79655228479">Уточнить стоимость по телефону <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <caption>Стоимость услуг по радиусу колёс</caption>
+            <thead>
+              <tr><th scope="col">Радиус</th><th scope="col">Перебортовка</th><th scope="col">Балансировка</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">R13</th><td>уточнить</td><td>уточнить</td></tr>
+              <tr><th scope="row">R14</th><td>уточнить</td><td>уточнить</td></tr>
+              <tr><th scope="row">R15</th><td>уточнить</td><td>уточнить</td></tr>
+              <tr><th scope="row">R16</th><td>уточнить</td><td>уточнить</td></tr>
+              <tr><th scope="row">R17</th><td>уточнить</td><td>уточнить</td></tr>
+              <tr><th scope="row">R18</th><td>уточнить</td><td>уточнить</td></tr>
+            </tbody>
+          </table>
+          <p>Стоимость ремонта прокола, подкачки и работы с TPMS уточняйте отдельно.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Что говорят клиенты</h2>
+          <p>Три дословных отзыва из открытой карточки компании на Яндекс Картах.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <figure class="review-card">
+            <div class="review-top"><span aria-hidden="true">★★★★★</span><time>29 августа</time></div>
+            <blockquote>«Отличный доброжелательный персонал, быстро починили шину, нормальные цены!»</blockquote>
+            <figcaption>Полина Лопатина</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span aria-hidden="true">★★★★★</span><time>7 ноября</time></div>
+            <blockquote>«Очень оперативно, вежливый персонал, теплая комната ожидания с водой и телевизором🤯👍»</blockquote>
+            <figcaption>Марик KING</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-top"><span aria-hidden="true">★★★★★</span><time datetime="2025-04-26">26 апреля 2025</time></div>
+            <blockquote>«Отличный сервис, всё сделали оперативно. Подсказали по качеству резины и дисков. Рассказали на что обратить внимание. Сервисом и работой доволен. Рекомендую на всё 100%»</blockquote>
+            <figcaption>Олег Никитин</figcaption>
+          </figure>
+        </div>
+        <a class="text-link reviews-link" href="https://yandex.ru/maps/org/shinomontazh/90830305915/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Точка и рабочий процесс</h2>
+          <p>Только реальные фотографии из карточки компании. Без стоков и сгенерированных интерьеров.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <a class="gallery-item gallery-wide" href="./img/facade.jpg" target="_blank" rel="noopener">
+            <img src="./img/facade.jpg" width="1328" height="1000" alt="Общий вид постов шиномонтажа летом" loading="lazy">
+            <span>Фасад и посты</span>
+          </a>
+          <a class="gallery-item gallery-tall" href="./img/service.jpg" target="_blank" rel="noopener">
+            <img src="./img/service.jpg" width="1200" height="1600" alt="Автомобиль на домкрате во время переобувки" loading="lazy">
+            <span>Рабочий пост</span>
+          </a>
+          <a class="gallery-item" href="./img/entrance.jpg" target="_blank" rel="noopener">
+            <img src="./img/entrance.jpg" width="960" height="720" alt="Вход в шиномонтаж с режимом работы" loading="lazy">
+            <span>Вход и режим работы</span>
+          </a>
+          <a class="gallery-item" href="./img/wheel.jpg" target="_blank" rel="noopener">
+            <img src="./img/wheel.jpg" width="1200" height="1600" alt="Зимняя шина на литом диске и домкрат" loading="lazy">
+            <span>Колесо и оборудование</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="container contacts-grid">
+        <div class="contacts-copy">
+          <p class="section-label">Контакты</p>
+          <h2>Позвоните перед поездкой</h2>
+          <p>Уточните стоимость нужной работы и свободное время. Соцсетей у компании нет — только форма на этой странице и телефон.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="tel:+79655228479">Позвонить</a>
+            <a class="button button-ghost" href="#booking">Подготовить запись</a>
+          </div>
+        </div>
+
+        <address class="contact-list">
+          <div><span>Адрес</span><strong>Просторная ул., 4, Екатеринбург</strong></div>
+          <div><span>Часы работы</span><strong>Ежедневно, 09:00–21:00</strong></div>
+          <div><span>Телефон</span><a href="tel:+79655228479">+7 (965) 522-84-79</a></div>
+          <a class="map-link" href="https://yandex.ru/maps/org/shinomontazh/90830305915/" target="_blank" rel="noopener">Открыть в Яндекс Картах <span aria-hidden="true">↗</span></a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Шиномонтаж · Просторная, 4</strong><span>VS-03 · демо по брифу №2</span></div>
+      <p>Данные и фотографии: открытая карточка Яндекс Карт, 19.12.2026.</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
